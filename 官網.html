@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>愛學館大業校 - 個別指導專家</title>
+    <!-- 引入 Tailwind CSS (樣式庫) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Lucide Icons (圖示庫) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .animate-blob { animation: blob 7s infinite; }
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800">
+
+    <!-- 導航欄 (Navigation) -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer group" onclick="window.scrollTo(0,0)">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-blue-500 rounded-xl flex items-center justify-center text-white font-bold shadow-lg group-hover:scale-105 transition-transform">愛</div>
+                    <span class="font-bold text-2xl text-slate-800 tracking-wider group-hover:text-blue-600 transition-colors" id="nav-brand-name">載入中...</span>
+                </div>
+                
+                <!-- 電腦版選單 -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#philosophy" class="text-slate-600 hover:text-blue-600 font-medium transition-colors hover:bg-blue-50 px-3 py-2 rounded-lg">教育理念</a>
+                    <a href="#advantages" class="text-slate-600 hover:text-blue-600 font-medium transition-colors hover:bg-blue-50 px-3 py-2 rounded-lg">科學優勢</a>
+                    <a href="#cases" class="text-slate-600 hover:text-blue-600 font-medium transition-colors hover:bg-blue-50 px-3 py-2 rounded-lg">成功案例</a>
+                    <a href="#contact" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-full shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+                        預約諮詢
+                    </a>
+                </div>
+
+                <!-- 手機版選單按鈕 -->
+                <div class="md:hidden">
+                    <button onclick="toggleMenu()" class="text-slate-600 p-2 hover:bg-slate-100 rounded-lg">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#philosophy" onclick="toggleMenu()" class="block w-full text-left px-4 py-3 text-lg font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl">教育理念</a>
+                <a href="#advantages" onclick="toggleMenu()" class="block w-full text-left px-4 py-3 text-lg font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl">科學優勢</a>
+                <a href="#cases" onclick="toggleMenu()" class="block w-full text-left px-4 py-3 text-lg font-medium text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded-xl">成功案例</a>
+                <a href="#contact" onclick="toggleMenu()" class="block w-full text-center mt-4 px-4 py-3 text-lg font-bold text-white bg-blue-600 rounded-xl shadow-md">立即預約諮詢</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 🌟 全新設計：陽光教學封面頁 (Hero Section) -->
+    <header class="relative pt-28 pb-20 lg:pt-32 lg:pb-28 overflow-hidden bg-white">
+        
+        <!-- 背景裝飾：陽光光暈 -->
+        <div class="absolute top-0 right-0 w-full h-full overflow-hidden pointer-events-none">
+            <div class="absolute -top-[20%] -right-[10%] w-[800px] h-[800px] bg-yellow-100/50 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+            <div class="absolute top-[10%] -left-[10%] w-[600px] h-[600px] bg-blue-100/50 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+            <div class="absolute -bottom-[20%] right-[20%] w-[600px] h-[600px] bg-pink-100/30 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-4000"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-20">
+                
+                <!-- 左側：文字內容 -->
+                <div class="flex-1 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full bg-yellow-50 border border-yellow-200 text-yellow-800 font-bold text-sm tracking-wide shadow-sm hover:bg-yellow-100 transition-colors cursor-default">
+                        <span class="flex h-2 w-2 relative">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-yellow-500"></span>
+                        </span>
+                        <span id="hero-subtitle"></span>
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.15] mb-6" id="hero-title">
+                        <!-- JS注入 -->
+                    </h1>
+                    
+                    <p class="mt-4 text-lg md:text-xl text-slate-600 leading-relaxed mb-10 max-w-2xl mx-auto lg:mx-0" id="hero-description">
+                        <!-- JS注入 -->
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                        <a href="#contact" class="px-8 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg hover:shadow-blue-500/30 transition-all transform hover:-translate-y-1 text-lg text-center flex items-center justify-center gap-2 group">
+                            <i data-lucide="sparkles" class="w-5 h-5 group-hover:animate-spin"></i>
+                            立即預約檢測
+                        </a>
+                        <a href="#cases" class="px-8 py-4 bg-white hover:bg-slate-50 text-slate-700 font-bold border border-slate-200 hover:border-blue-300 rounded-xl shadow-sm hover:shadow-md transition-all text-lg text-center flex items-center justify-center gap-2">
+                            <i data-lucide="book-open" class="w-5 h-5 text-blue-500"></i>
+                            查看成功案例
+                        </a>
+                    </div>
+
+                    <!-- 信任指標 -->
+                    <div class="mt-10 pt-8 border-t border-slate-100 flex flex-wrap justify-center lg:justify-start gap-x-8 gap-y-4">
+                        <div class="flex items-center gap-2 text-slate-500 text-sm font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-green-500"></i> 專屬個別指導
+                        </div>
+                        <div class="flex items-center gap-2 text-slate-500 text-sm font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-green-500"></i> 科學化分析
+                        </div>
+                        <div class="flex items-center gap-2 text-slate-500 text-sm font-medium">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-green-500"></i> 彈性排課
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：圖片特寫展示區 -->
+                <div class="flex-1 w-full max-w-lg lg:max-w-none relative">
+                    <div class="relative aspect-square lg:aspect-[4/3] rounded-[2.5rem] overflow-hidden shadow-2xl transform rotate-2 hover:rotate-0 transition-all duration-700 group border-8 border-white bg-white" id="hero-image-container">
+                        <!-- 圖片將透過 JS 插入這裡 -->
+                    </div>
+                    
+                    <!-- 裝飾元素：對話框 -->
+                    <div class="absolute -bottom-6 -left-6 md:bottom-8 md:-left-12 bg-white p-4 md:p-6 rounded-2xl shadow-xl border border-slate-100 animate-bounce duration-[3000ms]">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-yellow-100 p-2 md:p-3 rounded-full">
+                                <i data-lucide="thumbs-up" class="w-5 h-5 md:w-6 md:h-6 text-yellow-600"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs md:text-sm text-slate-500 font-medium">家長滿意度</p>
+                                <p class="text-lg md:text-xl font-bold text-slate-900">4.9 / 5.0 ⭐</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- 教育理念 Philosophy Section -->
+    <section id="philosophy" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <span class="text-blue-600 font-bold tracking-wider uppercase text-sm bg-blue-50 px-4 py-1.5 rounded-full">Brand Story</span>
+                <h2 class="mt-4 text-3xl md:text-4xl font-extrabold text-slate-900">
+                    米博士的「育米」哲學
+                </h2>
+                <p class="mt-4 text-slate-500 max-w-2xl mx-auto text-lg">
+                    從秧苗到金穗的旅程，我們將教育圖像化，對應孩子不同階段的需求。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="philosophy-container">
+                <!-- JS 會自動產生卡片 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 科學優勢 Advantages Section -->
+    <section id="advantages" class="py-24 bg-slate-900 text-white relative overflow-hidden">
+        <!-- 背景裝飾 -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row items-end justify-between mb-16 gap-6">
+                <div class="max-w-2xl">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">為什麼選擇個別指導？</h2>
+                    <p class="text-slate-400 text-lg leading-relaxed">
+                        傳統大班制就像「齊頭式」灑水，無法顧及每株稻米。愛學館採用科學化的個別指導，成效經學術理論驗證。
+                    </p>
+                </div>
+                <div class="hidden md:block">
+                    <i data-lucide="microscope" class="w-24 h-24 text-slate-700 opacity-50"></i>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 優勢 1 -->
+                <div class="bg-slate-800/50 backdrop-blur-sm p-8 rounded-2xl border border-slate-700 hover:border-blue-500 hover:bg-slate-800 transition-all group">
+                    <div class="w-12 h-12 bg-blue-900/50 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="trending-up" class="w-6 h-6 text-blue-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-blue-400 transition-colors">2 Sigma 效應</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm">
+                        一對一導師制搭配「精熟學習」，成效比傳統大班制高出兩個標準差，超越 98% 的傳統班級學生。
+                    </p>
+                </div>
+                <!-- 優勢 2 -->
+                <div class="bg-slate-800/50 backdrop-blur-sm p-8 rounded-2xl border border-slate-700 hover:border-yellow-500 hover:bg-slate-800 transition-all group">
+                    <div class="w-12 h-12 bg-yellow-900/50 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="target" class="w-6 h-6 text-yellow-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-yellow-400 transition-colors">精準鷹架 (ZPD)</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm">
+                        學習最有效率的區域在「近側發展區」。透過 AI 檢測提供適當鷹架，讓學生在最有成就感的狀態下進步。
+                    </p>
+                </div>
+                <!-- 優勢 3 -->
+                <div class="bg-slate-800/50 backdrop-blur-sm p-8 rounded-2xl border border-slate-700 hover:border-green-500 hover:bg-slate-800 transition-all group">
+                    <div class="w-12 h-12 bg-green-900/50 rounded-lg flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="smile" class="w-6 h-6 text-green-400"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-green-400 transition-colors">提升自我效能感</h3>
+                    <p class="text-slate-400 leading-relaxed text-sm">
+                        研究顯示個別指導能降低焦慮，提升後設認知，培養孩子帶得走的自學能力，從被動變主動。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 成功案例 Success Stories Section -->
+    <section id="cases" class="py-24 bg-blue-50/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900">10 個真實成長案例</h2>
+                <p class="mt-4 text-xl text-slate-600">見證每一顆種子的蛻變</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="cases-container">
+                <!-- JS 會自動產生案例卡片 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 / 聯絡 CTA Section -->
+    <section id="contact" class="bg-blue-600 py-20 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        
+        <!-- 裝飾大圓 -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-blue-500 rounded-full opacity-50 blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-indigo-600 rounded-full opacity-50 blur-3xl"></div>
+
+        <div class="max-w-5xl mx-auto px-4 relative z-10">
+            <div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 md:p-16 border border-white/20 shadow-2xl text-center">
+                
+                <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-lg transform -rotate-6">
+                    <i data-lucide="book-open" class="w-10 h-10 text-blue-600"></i>
+                </div>
+
+                <h2 class="text-3xl md:text-5xl font-bold mb-6">預約您的個別指導體驗</h2>
+                <blockquote class="text-xl md:text-2xl italic text-blue-100 mb-12 font-serif">
+                    "教育不是注滿一桶水，而是點燃一把火。"
+                    <footer class="text-sm mt-2 opacity-70 not-italic font-sans">— W.B. Yeats</footer>
+                </blockquote>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left mb-10">
+                    <div class="bg-blue-700/30 p-6 rounded-xl border border-blue-500/30 hover:bg-blue-700/50 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 bg-white/20 rounded-lg"><i data-lucide="phone" class="w-6 h-6 text-white"></i></div>
+                            <div><p class="text-blue-200 text-sm">諮詢專線</p><p class="font-bold text-lg" id="contact-phone"></p></div>
+                        </div>
+                    </div>
+                    <div class="bg-blue-700/30 p-6 rounded-xl border border-blue-500/30 hover:bg-blue-700/50 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 bg-white/20 rounded-lg"><i data-lucide="map-pin" class="w-6 h-6 text-white"></i></div>
+                            <div><p class="text-blue-200 text-sm">校區地址</p><p class="font-bold text-lg" id="contact-address"></p></div>
+                        </div>
+                    </div>
+                    <div class="bg-green-600/80 p-6 rounded-xl border border-green-500/30 hover:bg-green-600 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <div class="p-3 bg-white/20 rounded-lg"><i data-lucide="message-circle" class="w-6 h-6 text-white"></i></div>
+                            <div><p class="text-blue-200 text-sm">LINE 預約</p><p class="font-bold text-lg" id="contact-line"></p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="w-full bg-yellow-400 hover:bg-yellow-300 text-blue-900 font-bold text-xl py-5 rounded-2xl shadow-xl transition-all transform hover:scale-[1.01] hover:shadow-2xl">
+                    立即預約免費學力檢測
+                    <span class="block text-sm font-medium opacity-75 mt-1">讓米博士為孩子量身打造學習地圖！</span>
+                </button>
+            </div>
+            <div class="mt-12 text-center text-blue-200 text-sm opacity-60">&copy; <span id="current-year"></span> <span id="footer-brand"></span>. All rights reserved.</div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 🔧 網站內容後台 (請在此處修改文字與圖片) -->
+    <!-- ========================================== -->
+    <script>
+        // 1. 網站設定與文字內容
+        const siteContent = {
+            // 基本資訊
+            brandName: "愛學館大業校",
+            phone: "(04) 2345-8888",
+            address: "台中市南屯區大業路",
+            lineId: "@AiXueGuanDaye",
+            
+            // 首頁大圖與標語 (Hero Section)
+            heroTitle: "每一顆種子，<br>都值得專屬的灌溉",
+            heroSubtitle: "✨ 真正落實「因材施教」的個別指導專家",
+            heroDescription: "從國小的萌芽、國中的拔節到高中的熟成。愛學館大業校透過科學化的個別指導，陪伴孩子走過每一個成長階段，讓學習像呼吸一樣自然。",
+            
+            // 🖼️ 封面圖片設定
+            // 請將您上方生成的圖片存下來，上傳後將網址貼在下方引號中
+            // 目前使用假圖佔位
+            riceDoctorImage: "https://i.imgur.com/placeholder-replace-me.jpg", 
+
+            // 教育理念卡片
+            philosophy: [
+                { 
+                    title: "播種與萌芽", 
+                    stage: "國小階段", 
+                    desc: "如同秧苗需細心呵護。米博士搭著小米粒的肩膀，象徵陪伴與習慣養成。", 
+                    icon: "sprout", // 圖示名稱
+                    color: "green"
+                },
+                { 
+                    title: "分蘗與拔節", 
+                    stage: "國中階段", 
+                    desc: "身心抽高的拔節期。米博士拿著望遠鏡，針對弱科精準施肥，看見未來目標。", 
+                    icon: "search", 
+                    color: "blue"
+                },
+                { 
+                    title: "抽穗與熟成", 
+                    stage: "高中階段", 
+                    desc: "稻穀充實內涵。米博士戴著馬頭面具沉思，培養思辨智慧，拒絕死記硬背。", 
+                    icon: "brain", 
+                    color: "indigo"
+                },
+                { 
+                    title: "黃金收成", 
+                    stage: "畢業撥穗", 
+                    desc: "稻穗飽滿低垂。導師為學生「撥穗」，象徵學業有成，自信走向下一階段。", 
+                    icon: "graduation-cap", 
+                    color: "yellow"
+                }
+            ]
+        };
+
+        // 2. 成功案例資料
+        const cases = [
+            { id: "01", title: "體育班小傑", problem: "訓練時間長，無法配合補習班固定課表。", solution: "彈性排課：利用訓練空檔安排專屬課程。", result: "順利考取第一志願高中，兼顧學業與球技。" },
+            { id: "02", title: "害羞的小美", problem: "在學校不敢舉手發問，問題越積越多。", solution: "安心發問：教練引導「問到懂為止」。", result: "數學段考從不及格進步到 85 分，找回自信。" },
+            { id: "03", title: "資優生阿豪", problem: "學校進度太慢，上課覺得無聊浪費時間。", solution: "超前學習：針對高難度競賽題型特訓。", result: "國二即修完國三理化課程，科展大放異彩。" },
+            { id: "04", title: "轉學生 Sarah", problem: "英文很好但國文、社會跟不上。", solution: "單科加強：英文免修，時間全投弱科補強。", result: "三個月內國文程度跟上班級平均。" },
+            { id: "05", title: "偏科的子軒", problem: "數理強，但英文單字背不起來，極度抗拒。", solution: "風格調整：用邏輯拆解字根字首，不死背。", result: "英文不再是拉分科目，會考順利拿 A。" },
+            { id: "06", title: "專注力不足小凱", problem: "ADHD 傾向，大班課坐不住。", solution: "微課程：切分 15 分鐘段落，高頻互動。", result: "能專注完成兩小時課程，作業繳交率 100%。" },
+            { id: "07", title: "考前衝刺阿偉", problem: "會考剩三個月，模擬考成績停滯。", solution: "弱點診斷：系統抓出「常錯單元」只救關鍵。", result: "總分在最後三個月逆勢提升 5 個級分。" },
+            { id: "08", title: "私校生 Ellie", problem: "學校進度極快且教材特殊，無法配合。", solution: "客製教材：完全依照該私校講義考卷輔導。", result: "維持校排前 10 名，順利直升高中部。" },
+            { id: "09", title: "粗心大王小明", problem: "觀念都懂，但考試總是計算錯誤。", solution: "驗算特訓：專門訓練「檢查考卷」SOP。", result: "數學考試粗心扣分降至 5 分以內。" },
+            { id: "10", title: "曾經放棄的小華", problem: "國一數學崩盤，有習得無助感。", solution: "回溯治療：先花一個月補強國小四則運算。", result: "地基打穩後，國中數學突飛猛進。" }
+        ];
+
+        // ==========================================
+        // 🚀 系統執行程式 (以下不需修改)
+        // ==========================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. 填入基本文字
+            document.getElementById('nav-brand-name').innerText = siteContent.brandName;
+            document.getElementById('hero-title').innerHTML = siteContent.heroTitle;
+            document.getElementById('hero-subtitle').innerText = siteContent.heroSubtitle;
+            document.getElementById('hero-description').innerText = siteContent.heroDescription;
+            document.getElementById('contact-phone').innerText = siteContent.phone;
+            document.getElementById('contact-address').innerText = siteContent.address;
+            document.getElementById('contact-line').innerText = siteContent.lineId;
+            document.getElementById('footer-brand').innerText = siteContent.brandName;
+            document.getElementById('current-year').innerText = new Date().getFullYear();
+
+            // 2. 處理首頁圖片 (使用更精緻的圖片容器)
+            const heroImgContainer = document.getElementById('hero-image-container');
+            if (siteContent.riceDoctorImage.includes("placeholder")) {
+                heroImgContainer.innerHTML = `
+                    <div class="absolute inset-0 bg-blue-50 flex flex-col items-center justify-center text-center p-6">
+                       <div class="absolute inset-0 opacity-10 pattern-grid-lg text-blue-500"></div>
+                       <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                            <i data-lucide="image-plus" class="w-10 h-10 text-blue-500"></i>
+                       </div>
+                       <p class="text-blue-900 font-bold text-xl mb-2">請在此處放入米博士特寫照</p>
+                       <p class="text-slate-500 text-sm max-w-xs">請將您生成的圖片上傳後，在程式碼下方的 <code class="bg-slate-200 px-1 rounded">siteContent.riceDoctorImage</code> 貼上網址</p>
+                    </div>
+                `;
+            } else {
+                heroImgContainer.innerHTML = `
+                    <div class="absolute inset-0 bg-slate-100">
+                        <img src="${siteContent.riceDoctorImage}" alt="米博士特寫" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
+                    </div>
+                `;
+            }
+
+            // 3. 渲染「教育理念」卡片
+            const philContainer = document.getElementById('philosophy-container');
+            siteContent.philosophy.forEach(item => {
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all border border-slate-100 group hover:-translate-y-1`;
+                card.innerHTML = `
+                    <div class="w-16 h-16 bg-${item.color}-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-${item.color}-100 transition-colors">
+                        <i data-lucide="${item.icon}" class="w-8 h-8 text-${item.color}-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">${item.title}</h3>
+                    <p class="text-sm font-bold text-${item.color}-600 mb-4 uppercase tracking-wide">${item.stage}</p>
+                    <p class="text-slate-600 leading-relaxed">${item.desc}</p>
+                `;
+                philContainer.appendChild(card);
+            });
+
+            // 4. 渲染「成功案例」卡片
+            const casesContainer = document.getElementById('cases-container');
+            cases.forEach(item => {
+                const card = document.createElement('div');
+                card.className = `bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row gap-5 border border-slate-100 hover:border-blue-200`;
+                card.innerHTML = `
+                    <div class="flex-shrink-0">
+                        <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center font-bold text-lg border border-blue-100">
+                            ${item.id}
+                        </div>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2 mb-3">
+                            ${item.title}
+                        </h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex items-start gap-2 bg-red-50/50 p-2 rounded-lg">
+                                <span class="bg-red-100 text-red-600 text-[10px] px-1.5 py-0.5 rounded font-bold mt-0.5 shrink-0">問題</span>
+                                <p class="text-slate-600 leading-snug">${item.problem}</p>
+                            </div>
+                            <div class="flex items-start gap-2 bg-green-50/50 p-2 rounded-lg">
+                                <span class="bg-green-100 text-green-600 text-[10px] px-1.5 py-0.5 rounded font-bold mt-0.5 shrink-0">對策</span>
+                                <p class="text-slate-600 leading-snug">${item.solution}</p>
+                            </div>
+                            <div class="flex items-center gap-2 pt-1 pl-2 text-blue-700 font-bold">
+                                <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
+                                <span>${item.result}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                casesContainer.appendChild(card);
+            });
+
+            // 5. 初始化圖示
+            lucide.createIcons();
+        });
+
+        // 手機版選單切換功能
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                document.getElementById('navbar').classList.add('bg-white');
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
