@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>愛學館大業校 | 星際大戰版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Orbitron:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #ffe81f; /* 經典星戰黃 */
+            font-family: 'Noto Sans TC', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* 星空背景 */
+        #star-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+
+        /* 啟動按鈕層 */
+        #intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 100;
+            transition: opacity 1s ease;
+        }
+
+        /* 藍色前導文字 */
+        #intro-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #4bd5ee;
+            font-size: 2rem;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 1s ease;
+            width: 80%;
+            text-align: center;
+            z-index: 50;
+        }
+
+        /* Logo 縮小效果 */
+        #logo-zoom {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(20);
+            opacity: 0;
+            text-align: center;
+            width: 100%;
+            font-family: 'Orbitron', sans-serif; /* 科幻字體 */
+            color: #ffe81f;
+            text-shadow: 0 0 10px #ffe81f;
+            z-index: 40;
+            pointer-events: none;
+        }
+
+        /* 3D 滾動容器 */
+        .crawl-container {
+            display: flex;
+            justify-content: center;
+            position: relative;
+            height: 800px;
+            color: #ffe81f;
+            font-family: 'Noto Sans TC', sans-serif;
+            font-size: 500%;
+            font-weight: 700;
+            letter-spacing: 6px;
+            line-height: 150%;
+            perspective: 400px;
+            text-align: justify;
+            overflow: hidden;
+        }
+
+        .crawl-content {
+            position: relative;
+            top: 9999px;
+            transform-origin: 50% 100%;
+            animation: crawl 60s linear;
+        }
+
+        .crawl-content > .title {
+            font-size: 90%;
+            text-align: center;
+        }
+
+        .crawl-content > .title h1 {
+            margin: 0 0 100px;
+            text-transform: uppercase;
+        }
+
+        @keyframes crawl {
+            0% {
+                top: 0;
+                transform: rotateX(20deg) translateZ(0);
+                opacity: 0;
+            }
+            5% {
+                opacity: 1;
+            } 
+            100% {
+                top: -6000px;
+                transform: rotateX(25deg) translateZ(-2500px);
+                opacity: 0;
+            }
+        }
+
+        /* 跳過按鈕 */
+        #skip-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 10px 20px;
+            border: 2px solid #ffe81f;
+            color: #ffe81f;
+            background: transparent;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            z-index: 60;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+        #skip-btn:hover {
+            background: #ffe81f;
+            color: black;
+            box-shadow: 0 0 15px #ffe81f;
+        }
+
+        /* 主網站內容 (原本隱藏) */
+        #main-site {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            overflow-y: auto;
+            z-index: 200;
+            opacity: 0;
+            transition: opacity 1.5s;
+        }
+
+        .hollow-text {
+            -webkit-text-stroke: 2px #ffe81f;
+            color: transparent;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 星空背景 -->
+    <div id="star-container"></div>
+
+    <!-- 1. 點擊開始層 -->
+    <div id="intro-overlay">
+        <h1 class="text-4xl md:text-6xl text-center text-yellow-400 font-bold mb-8 tracking-widest drop-shadow-[0_0_10px_rgba(255,232,31,0.8)]">愛學館大業校</h1>
+        <p class="text-white mb-8 text-xl">個別指導中心</p>
+        <button onclick="startSequence()" class="px-8 py-4 border-2 border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-black transition-all rounded text-2xl font-bold tracking-widest shadow-[0_0_20px_rgba(255,232,31,0.5)]">
+            啟動原力
+        </button>
+    </div>
+
+    <!-- 2. 藍色前導字 -->
+    <div id="intro-text">
+        很久很久以前，<br>在一個遙遠的學區...
+    </div>
+
+    <!-- 3. 縮放 Logo -->
+    <div id="logo-zoom">
+        <h1 class="text-9xl font-black hollow-text leading-tight">愛學館</h1>
+        <h2 class="text-6xl text-yellow-400 tracking-widest mt-4">大業校</h2>
+    </div>
+
+    <!-- 4. 滾動字幕 -->
+    <div class="crawl-container opacity-0" id="crawl-container">
+        <div class="crawl-content" id="crawl-content">
+            <div class="title">
+                <p>Episode I</p>
+                <h1>新的希望：育米文教</h1>
+            </div>
+            <p>這是一個學習戰國時代。</p>
+            <p>傳統的填鴨帝國軍，正試圖用標準化的考卷，抹殺孩子們的創造力與個別差異。</p>
+            <p>邊境的許多學子在茫茫的升學宇宙中迷失了方向，渴望著指引。</p>
+            <p>就在此時，在大業路的秘密基地中，一群擁有教育原力的導師們覺醒了。</p>
+            <p>他們是「米博士」團隊。</p>
+            <p>透過先進的「個別指導系統」，他們能夠掃描每位學生的學習弱點，並量身打造專屬的修練計畫。</p>
+            <p>愛學館大業校不只是補習班，更是培育絕地學徒的聖殿。在這裡，我們不教你複製貼上，我們教你如何思考。</p>
+            <p>願原力與你的成績同在...</p>
+        </div>
+    </div>
+
+    <!-- 跳過/選單按鈕 -->
+    <button id="skip-btn" onclick="showMainSite()">進入基地</button>
+
+    <!-- 5. 最終顯示的主網站內容 (太空儀表板風格) -->
+    <div id="main-site">
+        <div class="min-h-screen p-8 flex flex-col items-center">
+            <!-- 導航 -->
+            <nav class="w-full max-w-6xl flex justify-between items-center mb-12 border-b border-yellow-400/30 pb-4">
+                <div class="text-yellow-400 font-bold text-2xl tracking-widest flex items-center gap-2">
+                    <span class="w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
+                    SYSTEM: ONLINE
+                </div>
+                <div class="flex gap-6 text-cyan-400">
+                    <a href="#" class="hover:text-yellow-400 transition">課程系統</a>
+                    <a href="#" class="hover:text-yellow-400 transition">師資陣列</a>
+                    <a href="#" class="hover:text-yellow-400 transition">聯絡通訊</a>
+                </div>
+            </nav>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-6xl w-full items-center">
+                <!-- 左側：圖片與數據 -->
+                <div class="relative group">
+                    <!-- 科幻邊框 -->
+                    <div class="absolute -inset-1 bg-gradient-to-r from-yellow-400 to-cyan-400 rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+                    <div class="relative bg-black border border-yellow-400/50 p-2 rounded-lg">
+                        <div class="absolute top-0 left-0 p-2 bg-black/80 text-xs text-yellow-400 font-mono border-br border-yellow-400">Target: DR. RICE</div>
+                        <!-- 使用者上傳的圖片 -->
+                        <img src="IMG_4887.jpg" alt="米博士" class="w-full rounded border border-gray-800 opacity-90 hover:opacity-100 transition">
+                        
+                        <!-- 覆蓋的數據動畫 -->
+                        <div class="absolute bottom-4 left-4 text-cyan-400 font-mono text-xs space-y-1">
+                            <div>> ANALYZING STUDENT DATA...</div>
+                            <div>> POTENTIAL: UNLIMITED</div>
+                            <div>> STATUS: READY TO TEACH</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：文字內容 -->
+                <div class="space-y-8 font-mono">
+                    <div>
+                        <h2 class="text-4xl text-yellow-400 font-bold mb-2">愛學館 <span class="text-white text-2xl">大業校</span></h2>
+                        <div class="h-1 w-20 bg-cyan-400 mb-4"></div>
+                        <p class="text-gray-300 leading-relaxed">
+                            歡迎來到指揮中心。我們的個別指導系統已經準備就緒。
+                            不同於帝國軍的大班制教學，我們專注於每一位學員的獨特原力屬性。
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="border border-cyan-500/30 p-4 rounded hover:bg-cyan-900/20 transition cursor-pointer">
+                            <h3 class="text-yellow-400 font-bold mb-1">> 1對1 指導</h3>
+                            <p class="text-xs text-gray-400">精準打擊學習弱點</p>
+                        </div>
+                        <div class="border border-cyan-500/30 p-4 rounded hover:bg-cyan-900/20 transition cursor-pointer">
+                            <h3 class="text-yellow-400 font-bold mb-1">> 彈性排課</h3>
+                            <p class="text-xs text-gray-400">掌握時間掌控權</p>
+                        </div>
+                        <div class="border border-cyan-500/30 p-4 rounded hover:bg-cyan-900/20 transition cursor-pointer">
+                            <h3 class="text-yellow-400 font-bold mb-1">> 舒適環境</h3>
+                            <p class="text-xs text-gray-400">星際級讀書空間</p>
+                        </div>
+                        <div class="border border-cyan-500/30 p-4 rounded hover:bg-cyan-900/20 transition cursor-pointer">
+                            <h3 class="text-yellow-400 font-bold mb-1">> 米博士團隊</h3>
+                            <p class="text-xs text-gray-400">專業絕地導師群</p>
+                        </div>
+                    </div>
+
+                    <button onclick="alert('通訊頻率已開啟，請等待接線...')" class="w-full py-4 bg-yellow-400 text-black font-bold tracking-widest hover:bg-yellow-300 transition shadow-[0_0_15px_rgba(255,232,31,0.5)]">
+                        預約試聽 / 發送訊號
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 生成星空
+        function createStars() {
+            const container = document.getElementById('star-container');
+            const starCount = 200;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const xy = Math.random() * 100;
+                const duration = Math.random() * 1 + 0.5;
+                const size = Math.random() * 2;
+                
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.opacity = Math.random();
+                
+                // 讓部分星星閃爍
+                if (Math.random() > 0.8) {
+                    star.style.animation = `pulse ${Math.random() * 3 + 1}s infinite`;
+                }
+
+                container.appendChild(star);
+            }
+        }
+
+        // 動畫序列控制
+        function startSequence() {
+            // 隱藏開始按鈕層
+            document.getElementById('intro-overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('intro-overlay').style.display = 'none';
+                playSequence();
+            }, 1000);
+        }
+
+        function playSequence() {
+            const introText = document.getElementById('intro-text');
+            const logoZoom = document.getElementById('logo-zoom');
+            const crawlContainer = document.getElementById('crawl-container');
+            const skipBtn = document.getElementById('skip-btn');
+
+            // 1. 顯示 "很久很久以前..."
+            introText.style.opacity = '1';
+
+            // 2. 4秒後隱藏文字，顯示 Logo 爆炸效果
+            setTimeout(() => {
+                introText.style.opacity = '0';
+                
+                setTimeout(() => {
+                    // Logo 出現並縮小
+                    logoZoom.style.opacity = '1';
+                    logoZoom.style.transition = 'transform 0.2s cubic-bezier(0.1, 0.7, 1.0, 0.1), opacity 4s ease-out';
+                    
+                    // 強制重繪
+                    void logoZoom.offsetWidth; 
+
+                    logoZoom.style.transform = 'translate(-50%, -50%) scale(1)';
+                    
+                    // Logo 消失
+                    setTimeout(() => {
+                        logoZoom.style.opacity = '0';
+                        
+                        // 3. 開始滾動字幕
+                        setTimeout(() => {
+                            crawlContainer.style.opacity = '1';
+                            // 顯示跳過按鈕
+                            skipBtn.style.opacity = '0.7';
+                        }, 1000);
+
+                    }, 4000); // Logo停留時間
+
+                }, 1000);
+            }, 4000); // 前導文字停留時間
+        }
+
+        function showMainSite() {
+            const mainSite = document.getElementById('main-site');
+            const crawlContainer = document.getElementById('crawl-container');
+            const skipBtn = document.getElementById('skip-btn');
+
+            mainSite.style.display = 'block';
+            skipBtn.style.display = 'none';
+            crawlContainer.style.display = 'none';
+            
+            // 稍微延遲讓 display:block 生效後再做 opacity transition
+            setTimeout(() => {
+                mainSite.style.opacity = '1';
+            }, 50);
+        }
+
+        // 初始化
+        createStars();
+
+        // 監聽滾動字幕結束
+        document.getElementById('crawl-content').addEventListener('animationend', () => {
+            showMainSite();
+        });
+
+    </script>
+</body>
+</html>
